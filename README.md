@@ -190,3 +190,30 @@ function updateCountdown() {
     <h4 class="info-text">Weight Condition: <span id="weight-condition"></span></h4> <!-- BMI 저체중~비만 등의 결과 텍스트 박스 -->
   </div>
 ```
+
+```javascript
+const btnEl = document.getElementById('btn'); // 버튼 초기화
+const bmiInputEl = document.getElementById('bmi-result'); //  BMI 결과칸 초기화 
+const weightConditionEl = document.getElementById("weight-condition"); // 결과 텍스트 박스 초기화
+
+function calculateBMI(){
+ const heightValue = document.getElementById("height").value / 100; // 신장값 
+ const weightValue = document.getElementById("weight").value;   // 체중값
+
+ const bmiValue = weightValue / (heightValue * heightValue); // BMI 계산값 = 체중 / (신장 * 신장)
+
+  bmiInputEl.value = bmiValue; // BMI값을 결고 텍스트 박스에 초기화
+
+  if(bmiValue < 18.5){
+    weightConditionEl.innerText = "Under weight"; // 18.5보다 적으면 "저체중"
+  } else if(bmiValue >= 18.5 && bmiValue <= 24.9 ){
+    weightConditionEl.innerText = "Normal weight"; // 18.5보다 크면서 24.9 이하면 "정상"
+  } else if(bmiValue >= 25 && bmiValue <= 29.9){
+    weightConditionEl.innerText = "Overweight"; // 25보다 크면서 29.9 이하면 "과체중"
+  } else if(bmiValue >= 30){
+    weightConditionEl.innerText = "Obesity"; // 30 이상이면 "비만"
+  }
+}
+
+btnEl.addEventListener("click", calculateBMI); // 버튼 클릭시 calculateBMI()함수 적용
+```
