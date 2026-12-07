@@ -1,0 +1,57 @@
+body{
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+input{
+  visibility: hidden;
+}
+
+.label{
+  position: absolute;
+  width: 80px;
+  height: 40px;
+  background-color: lightgray;
+  border-radius: 20px;
+  transition: .3s;
+}
+
+.circle{
+  width: 34px;
+  background-color: #fff;
+  height: 34px;
+  border-radius: 50%;
+  top: 3px;
+  position: absolute;
+  left: 3px;
+  animation: toggleOff .4s linear forwards;
+}
+
+.input:checked + .label{
+  background-color: slateblue;
+}
+
+.input:checked + .label .circle{
+  animation: toggleOn .4s linear forwards;
+}
+
+@keyframes toggleOn{
+  0%{
+    transform: translateX(0);
+  }
+  100%{
+    transform: translateX(40px);
+  }
+}
+
+@keyframes toggleOff{
+  0%{
+    transform: translateX(40px);
+  }
+  100%{
+    transform: translateX(0);
+  }
+}
