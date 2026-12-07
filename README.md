@@ -170,3 +170,23 @@ function updateCountdown() {
   setTimeout(updateCountdown, 1000);  // 1초(1000ms)마다 지난 후 updateCountdown 함수를 실행하여 카운트다운을 반복
 }
 ```
+
+<br>
+
+<h4>Mordern BMI Calculator</h4>
+
+<img width="642" height="541" alt="image" src="https://github.com/user-attachments/assets/9ffc3743-6490-4126-a161-ab8fd2ba0b9f" />
+
+
+```html
+ <div class="container">
+    <h1 class="heading">Body Mass Index(BMI) Calculator</h1>
+    Your Height (cm):  
+    <input type="number" class="input" id="height" value="180" placeholder="Ener your height in cm"><!-- 신장 데이터 입력칸 -->
+    Your Weight (kg): 
+    <input type="number" class="input" id="weight" value="80" placeholder="Ener your weight in kg"> <!-- 체중 데이터 입력칸 -->
+    <button class="btn" id="btn">Compute BMI</button>
+    <input disabled type="text" class="input" id="bmi-result"> <!-- BMI 결과를 보여줄 곳 -->
+    <h4 class="info-text">Weight Condition: <span id="weight-condition"></span></h4> <!-- BMI 저체중~비만 등의 결과 텍스트 박스 -->
+  </div>
+```
