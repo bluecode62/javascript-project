@@ -202,7 +202,7 @@ function calculateBMI(){
 
  const bmiValue = weightValue / (heightValue * heightValue); // BMI 계산값 = 체중 / (신장 * 신장)
 
-  bmiInputEl.value = bmiValue; // BMI값을 결고 텍스트 박스에 초기화
+  bmiInputEl.value = bmiValue; // BMI값을 결과칸 박스에 초기화
 
   if(bmiValue < 18.5){
     weightConditionEl.innerText = "Under weight"; // 18.5보다 적으면 "저체중"
