@@ -4,6 +4,7 @@ body{
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: .3s;
 }
 
 input{
@@ -31,11 +32,12 @@ input{
 }
 
 .input:checked + .label{
-  background-color: slateblue;
+  background-color: white;
 }
 
 .input:checked + .label .circle{
   animation: toggleOn .4s linear forwards;
+  background-color: black;
 }
 
 @keyframes toggleOn{
