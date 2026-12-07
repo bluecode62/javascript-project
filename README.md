@@ -170,3 +170,50 @@ function updateCountdown() {
   setTimeout(updateCountdown, 1000);  // 1초(1000ms)마다 지난 후 updateCountdown 함수를 실행하여 카운트다운을 반복
 }
 ```
+
+<br>
+
+<h4>Mordern BMI Calculator</h4>
+
+<img width="642" height="541" alt="image" src="https://github.com/user-attachments/assets/9ffc3743-6490-4126-a161-ab8fd2ba0b9f" />
+
+
+```html
+ <div class="container">
+    <h1 class="heading">Body Mass Index(BMI) Calculator</h1>
+    Your Height (cm):  
+    <input type="number" class="input" id="height" value="180" placeholder="Ener your height in cm"><!-- 신장 데이터 입력칸 -->
+    Your Weight (kg): 
+    <input type="number" class="input" id="weight" value="80" placeholder="Ener your weight in kg"> <!-- 체중 데이터 입력칸 -->
+    <button class="btn" id="btn">Compute BMI</button>
+    <input disabled type="text" class="input" id="bmi-result"> <!-- BMI 결과를 보여줄 곳 -->
+    <h4 class="info-text">Weight Condition: <span id="weight-condition"></span></h4> <!-- BMI 저체중~비만 등의 결과 텍스트 박스 -->
+  </div>
+```
+
+```javascript
+const btnEl = document.getElementById('btn'); // 버튼 초기화
+const bmiInputEl = document.getElementById('bmi-result'); //  BMI 결과칸 초기화 
+const weightConditionEl = document.getElementById("weight-condition"); // 결과 텍스트 박스 초기화
+
+function calculateBMI(){
+ const heightValue = document.getElementById("height").value / 100; // 신장값 
+ const weightValue = document.getElementById("weight").value;   // 체중값
+
+ const bmiValue = weightValue / (heightValue * heightValue); // BMI 계산값 = 체중 / (신장 * 신장)
+
+  bmiInputEl.value = bmiValue; // BMI값을 결과칸 박스에 초기화
+
+  if(bmiValue < 18.5){
+    weightConditionEl.innerText = "Under weight"; // 18.5보다 적으면 "저체중"
+  } else if(bmiValue >= 18.5 && bmiValue <= 24.9 ){
+    weightConditionEl.innerText = "Normal weight"; // 18.5보다 크면서 24.9 이하면 "정상"
+  } else if(bmiValue >= 25 && bmiValue <= 29.9){
+    weightConditionEl.innerText = "Overweight"; // 25보다 크면서 29.9 이하면 "과체중"
+  } else if(bmiValue >= 30){
+    weightConditionEl.innerText = "Obesity"; // 30 이상이면 "비만"
+  }
+}
+
+btnEl.addEventListener("click", calculateBMI); // 버튼 클릭시 calculateBMI()함수 적용
+```
