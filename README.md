@@ -225,41 +225,39 @@ btnEl.addEventListener("click", calculateBMI); // 버튼 클릭시 calculateBMI(
 
 ```html
 <div class="clock">
-    <div class="numbers">
-      <div class="twelve">12</div>
-      <div class="three">3</div>
-      <div class="six">6</div>
-      <div class="nine">9</div>
+    <div class="numbers"> <!-- 시간 -->
+      <div class="twelve">12</div> <!-- 12시 -->
+      <div class="three">3</div> <!-- 3시 -->
+      <div class="six">6</div> <!-- 6시 -->
+      <div class="nine">9</div> <!-- 9 -->
     </div>
-    <div class="arrows">
-      <div class="hour"></div>
-      <div class="minute"></div>
-      <div class="second"></div>
+    <div class="arrows"> <!-- 시계바늘  -->
+      <div class="hour"></div> <!-- 시(hour)  -->
+      <div class="minute"></div> <!-- 분(minute)  -->
+      <div class="second"></div> <!-- 초(second)  -->
     </div>
+    <!-- 시계 이미지  -->
     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnbDTLCagcQ79OrKL7uWAJtcM9ajo0_JMRg1nRM_dgdw&s=10" alt="Logo img">
   </div>
 ```
 
 ```javascript
-const hourEl = document.querySelector(".hour")
-const minuteEl = document.querySelector(".minute")
-const secondEl = document.querySelector(".second")
+const hourEl = document.querySelector(".hour") // 시(hour) 시계바늘 초기화
+const minuteEl = document.querySelector(".minute") // 분(minute) 시계바늘 초기화
+const secondEl = document.querySelector(".second") // 초(second) 시계바늘 초기화
 
 function updateClock(){
-  const currentDate = new Date();
-  setTimeout(updateClock, 1000);
-  const hour = currentDate.getHours();
-  const minute = currentDate.getMinutes();
-  const second = currentDate.getSeconds();
-  const hourDeg = (hour / 12) * 360;
-  hourEl.style.transform = `rotate(${hourDeg}deg)`;
-  const minuteDeg = (minute / 60) * 360;
-  minuteEl.style.transform = `rotate(${minuteDeg}deg)`;
-  const secondDeg = (second / 60) * 360;
-  secondEl.style.transform = `rotate(${secondDeg}deg)`;
+  const currentDate = new Date(); // 오늘 시간 초기화
+  const hour = currentDate.getHours(); // 오늘 시간의 시(hour) 초기화
+  const minute = currentDate.getMinutes(); // 오늘 시간의 분(minute) 초기화
+  const second = currentDate.getSeconds(); // 오늘 시간의 초(second) 초기화
+  const hourDeg = (hour / 12) * 360; // 시(hour) 각도 계산
+  hourEl.style.transform = `rotate(${hourDeg}deg)`; // 시(hour) 시계바늘 각도 CSS
+  const minuteDeg = (minute / 60) * 360; // 분(minute) 각도 계산
+  minuteEl.style.transform = `rotate(${minuteDeg}deg)`; // 분(minute) 시계바늘 각도 CSS
+  const secondDeg = (second / 60) * 360; // 초(second) 시계바늘 각도 CSS
+  secondEl.style.transform = `rotate(${secondDeg}deg)`; // 초(second) 시계바늘 각도 CSS
 }
 
-// updateClock();
-
-setInterval(updateClock, 1000);
+setInterval(updateClock, 1000); // 1초마다 호출
 ```
