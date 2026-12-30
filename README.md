@@ -223,3 +223,43 @@ btnEl.addEventListener("click", calculateBMI); // 버튼 클릭시 calculateBMI(
 
 <img width="771" height="495" alt="image" src="https://github.com/user-attachments/assets/414ae927-3285-4103-bbf9-ae0db603b7ec" />
 
+```html
+<div class="clock">
+    <div class="numbers">
+      <div class="twelve">12</div>
+      <div class="three">3</div>
+      <div class="six">6</div>
+      <div class="nine">9</div>
+    </div>
+    <div class="arrows">
+      <div class="hour"></div>
+      <div class="minute"></div>
+      <div class="second"></div>
+    </div>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnbDTLCagcQ79OrKL7uWAJtcM9ajo0_JMRg1nRM_dgdw&s=10" alt="Logo img">
+  </div>
+```
+
+```javascript
+const hourEl = document.querySelector(".hour")
+const minuteEl = document.querySelector(".minute")
+const secondEl = document.querySelector(".second")
+
+function updateClock(){
+  const currentDate = new Date();
+  setTimeout(updateClock, 1000);
+  const hour = currentDate.getHours();
+  const minute = currentDate.getMinutes();
+  const second = currentDate.getSeconds();
+  const hourDeg = (hour / 12) * 360;
+  hourEl.style.transform = `rotate(${hourDeg}deg)`;
+  const minuteDeg = (minute / 60) * 360;
+  minuteEl.style.transform = `rotate(${minuteDeg}deg)`;
+  const secondDeg = (second / 60) * 360;
+  secondEl.style.transform = `rotate(${secondDeg}deg)`;
+}
+
+// updateClock();
+
+setInterval(updateClock, 1000);
+```
