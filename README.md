@@ -217,3 +217,9 @@ function calculateBMI(){
 
 btnEl.addEventListener("click", calculateBMI); // 버튼 클릭시 calculateBMI()함수 적용
 ```
+<br>
+
+<h4>Realistic Analog Clock</h4>
+
+<img width="771" height="495" alt="image" src="https://github.com/user-attachments/assets/414ae927-3285-4103-bbf9-ae0db603b7ec" />
+
