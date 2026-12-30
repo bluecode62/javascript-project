@@ -3,6 +3,10 @@
 <ul>
   <li>Random Password Generator</li>
   <li>Basic Calculator</li>
+  <li>New Year Countdown</li>
+  <li>New Year Countdown</li>
+  <li>Mordern BMI Calculator</li>
+  <li>Realistic Analog Clock</li>
 </ul>
 
 <hr />
